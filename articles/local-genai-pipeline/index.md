@@ -547,7 +547,7 @@ The speed gap grows with the context: at 100K tokens, one agent step takes Qwen4
 
 It also had the kind of mistakes the coding test predicted:
 
-- **The charts vanished on Retina screens.** Each redraw multiplied the canvas height by the pixel density and saved it back, so the height doubled with every click (720, 1440, 2880…) until the canvas went blank. This is the same family of bug that got through in the submarine page.
+- **The charts vanished on Retina screens.** Each redraw multiplied the canvas height by the pixel density and saved it back, so the height doubled with every click (720, 1440, 2880…) until the canvas went blank. This is the same family of bugs that got through in the submarine page.
 - **sin x = −1 gave π/2 instead of 3π/2, and cos x = −1 gave 0 instead of π.** A special case for peak values ignored the sign.
 - **The text was in European Portuguese** ("ficheiro," "grelha"), although the prompt asked for a simulator for Brazilian students.
 
@@ -565,6 +565,12 @@ The final video is 96 s long, and the speech, the clicks, and the screen stay in
 ![The trigonometric equations simulator made by the Hermes agent with Qwen4](./images/simu-trigo-qwen4.png)
 
 **A coding task, with the DeepSeek Harness.** I asked the harness, now also on Qwen4, for a Roman numeral converter with pytest tests, in a new folder. It took 78 seconds and 12 tool calls, at 154 tok/s, with the first token in 1.2 s and 91% of the prompt from the cache. It created its own virtual environment inside the folder instead of installing anything outside it, and all 4,091 tests passed on the first run. I also tried 16 invalid numerals that were not in its tests, and it rejected every one.
+
+**One look for both agents.** I wanted every page or simulator the agents make for me to look like my own work, so I wrote a third skill, `rovai-look-and-feel`, installed for Claude Code, Hermes, and the DeepSeek Harness. It includes two templates, both with light and dark themes and a theme button: one that looks like mjrovai.com for pages, and one that looks like my published simulators for classroom demos. 
+
+To test it, I asked Hermes for a projectile motion simulator for high school students and DeepSeek Harness for a workshop page, without mentioning style. Both agents loaded the skill on their own and picked the right template: the simulator came out in the simulator style, and the page in the site style. Hermes then made the narrated video with the same `simulator-video` flow and published both. [Here](https://mjrovai.github.io/simuladores-interativos/ia-para-professores/lancamento-obliquo.html) is the projectile motion simulator; the red button plays the video.
+
+![The projectile motion simulator made by the Hermes agent with Qwen4, using the look-and-feel skill](./images/simu-lancamento-qwen4-dark.png)
 
 #### Reasoning effort, again
 
@@ -590,6 +596,19 @@ Is xhigh worth it? I ran the coding test twice at each level:
 | xhigh | 13/16 | 99 s | 23,491 |
 
 xhigh used about 28% more tokens and 41% more time and did not solve more tasks. With 16 tasks the difference in score is within noise, but the difference in cost is not. I set **High** as the default in both agents, Off for quick questions, and xhigh only for a specific hard problem. Qwen4 also does not have Qwen3.8's habit of thinking for minutes: the longest reasoning in these tests was about 4,000 tokens, well under the 8,192 cap.
+
+#### Can a system prompt fix the careless mistakes?
+
+Qwen4's mistakes looked like a lack of attention, so I tried asking for attention. I added one sentence as a system prompt: check the code before answering, trace it by hand on a normal case and an edge case, confirm the output order and types, and look for syntax errors and variables used before assignment. Then I ran the coding test three times with it and three times without it, at effort high, alternating, with nothing else on the server:
+
+| System prompt | Passed | Time | Tokens generated |
+|---|---:|---:|---:|
+| none | 23/24 | 118 s | 30,014 |
+| "check your work" | 22/24 | 190 s | 47,587 |
+
+The sentence made the answers about 60% longer and did not make them more correct. The same mistake, a variable used before it was assigned, appeared with and without it.
+
+That test asks for one answer, with no chance to run anything. An agent works differently, so I repeated it inside Hermes: it had to write the same eight functions into one file, without seeing my tests, and I graded the file afterward. Hermes got **16 of 16 right in both versions**, two runs each. It checked its own code every time, sentence or not; in one run without it, Hermes reported finding and fixing two bugs in the topological sort before answering. The careless mistakes are real, but the agent loop of writing, running, and fixing already catches them. I left the system prompt out.
 
 #### What else changed
 
@@ -686,7 +705,7 @@ The result is better than the keyframe version in continuity, but I am not satis
 - **Downloads of tens of gigabytes stall silently.** Check the files, not the progress bar.
 - **For strict continuity, a 3D guide helps, but every object in the guide is taken literally.**
 - **For a local agent, the prefix cache matters as much as raw speed.** Each step re-sends the whole conversation; without the cache, reading it again would take longer than generating the answer.
-- **A mixture-of-experts model changes what a local agent feels like.** Qwen4-35B-A3B ran the agent loop five times faster than Qwen3.8 27B in the same memory, at the price of more careless mistakes. Check its work.
+- **A mixture-of-experts model changes what a local agent feels like.** Qwen4-35B-A3B ran the agent loop five times faster than Qwen3.8 27B in the same memory, at the price of more careless mistakes. Let the agent loop catch them: running and testing the code fixed them, while a "be careful" system prompt only made the answers 60% longer.
 - **Match the reasoning effort to the model's real levels.** Agent menus list levels a model may not have. Find out which ones it accepts, and measure before choosing the highest: for Qwen4, xhigh cost more and solved no more.
 
 ## Credits
@@ -701,6 +720,7 @@ The result is better than the keyframe version in continuity, but I am not satis
 - **This article** was drafted by Claude Opus 5.5 under my direction, from our working sessions, and edited by me. The same applies to the December 4 update, and to the benchmark scripts behind it.
 - **Submarine landing page:** made by the Hermes agent with Qwen3.8 27B running locally on Splash, from my one-line prompt.
 - **Trigonometric equations simulator and its narrated video:** made by the Hermes agent with Qwen4-35B-A3B running locally on Splash, under my direction.
+- **Projectile motion simulator and its narrated video:** made by the Hermes agent with Qwen4-35B-A3B running locally on Splash, under my direction. The `rovai-look-and-feel` skill was generated by Claude (Anthropic's Claude Opus 5.5) under my direction.
 - **Nautilus attack, attempt 1:** made by the DeepSeek Harness agent with the local-media-studio skill.
 - **Nautilus simulator:** my own, at [mjrovai.github.io/Vinte-Mil-Leguas](https://mjrovai.github.io/Vinte-Mil-Leguas/simulador/?lang=pt).
 
