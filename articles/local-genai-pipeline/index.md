@@ -4,7 +4,7 @@ title: "Edge GenAI in Practice: A Complete Local Pipeline for Text, Images, and 
 subtitle: "Installing open language, image, and video models on Apple Silicon, wrapping them in desktop apps, letting an AI agent switch between them, and what went wrong along the way."
 kicker: "Edge AI experiments"
 date: 2026-11-30
-description: "Open language, image, and video models running offline on one 48 GB Mac: Qwen3.8 27B on Splash as the agent's brain, MiniMax H3 and Qwen-Image 2.1 for images, LTX-2.5 and Wan 2.2 for video with sound, and a skill that lets Hermes or the DeepSeek Harness switch between them. Install steps, timings, memory, prompting rules, and a Nautilus case study."
+description: "Open language, image, and video models running offline on one 48 GB Mac: Qwen3.8 27B and then Qwen4-35B-A3B on Splash as the agent's brain, MiniMax H3 and Qwen-Image 2.1 for images, LTX-2.5 and Wan 2.2 for video with sound, and a skill that lets Hermes or the DeepSeek Harness switch between them. Install steps, timings, memory, prompting rules, and a Nautilus case study."
 image: /articles/local-genai-pipeline/images/robot-cactus.jpg
 image_alt: "A small red robot watering a cactus, generated locally with MiniMax H3"
 license: "Text and figures © 2026 Marcelo Rovai, released under CC BY 4.0."
@@ -26,6 +26,8 @@ This article collects what I learned:
 - How a faster inference engine, Splash, made a local model practical as the agents' brain, and how it compared with a cloud model on the same task.
 - A longer case study, an animation of Jules Verne's Nautilus, where the models' limits showed up clearly.
 
+> **Update, December 4, 2026:** A few days after publication, Qwen4-35B-A3B was released, and Splash added support for it. It runs the agent loop about five times faster than Qwen3.8 27B, and it now powers both agents. The new section, [Update: Qwen4-35B-A3B,](#update-qwen4-35b-a3b) at the end of Part 7 includes the measurements, two real tasks, and the settings that changed.
+
 All times in this article were measured on that M5 Max with 48 GB. Your numbers will differ with other chips and memory sizes, but the proportions should hold.
 
 The result is a complete local pipeline. An AI agent receives an idea, thinks with a local language model, and drives the image and video models through a skill that acts as a switch. Only one large model fits in memory at a time, so the skill loads one, quits the others, and brings the agent's model back at the end:
@@ -45,6 +47,7 @@ On Apple Silicon the CPU and GPU share one pool of memory. That is what makes la
 | LTX, 480p, 5 s | ~19 GB peak |
 | Qwen3.8 27B (prompt rewriting, GGUF) | ~18 GB |
 | Qwen3.8 27B on Splash + DFlash2 (agent LLM, 256K context) | ~20–24 GB |
+| Qwen4-35B-A3B on Splash + DFlash2 (agent LLM, 256K context) | ~25 GB, 27.6 GB peak |
 
 The first rule follows directly: **one model family at a time.** An image model and a video model do not fit together in 48 GB. When both were loaded, the system started swapping and generation slowed to a crawl. Both apps, and the agent skill described later, close one before opening the other.
 
@@ -519,6 +522,84 @@ An agent on a cloud API has no Splash server running, so nothing changes for it.
 
 ![Splash's Activity panel during a Hermes session](images/splash-activity.png)
 
+### Update: Qwen4-35B-A3B
+
+A few days after this article went up, Alibaba released Qwen4-35B-A3B, and Splash 1.7.6 added it. It is a mixture-of-experts model: 35 billion parameters in total, but only about 3 billion are active per token. It accepts images, and its native context is 1M tokens. I used Unsloth's [UD-Q4_K_M GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) (35 GB on disk, in two files) and RadixArk's [DFlash2 draft](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), which is only 0.8 GB.
+
+#### Measurements
+
+I ran the same tests as before, on the same day, one server at a time:
+
+| Test | Qwen3.8 27B | Qwen4-35B-A3B |
+|---|---:|---:|
+| Agent simulation, 12 steps, 30K → 117K tokens | 239 s | **47 s** |
+| One step at 100K–117K tokens | 20.5–22.9 s | 2.4–2.9 s |
+| 8 coding tasks with tests, 3 runs | **24/24** | 21/24 |
+| Memory, peak | 27.0 GB | 27.6 GB |
+
+(Qwen3.8 took 336 s on the agent simulation the first time. The newer Splash version brought it down to 239 s.)
+
+The speed gap grows with the context: at 100K tokens, one agent step takes Qwen4 about a tenth of the time. The code results tell the other half of the story. **Qwen4's failures were careless, not conceptual:** a topological sort that returned the order reversed, a missing `]`, a duration parser that rejected the valid `'P1D'`.
+
+#### Two real tasks
+
+**A simulator, with Hermes.** I asked Hermes, now running on Qwen4, for an interactive simulator of trigonometric equations for Brazilian high school students. The first version came in 8 minutes: 29 requests, 55,000 tokens generated at 145 to 390 tok/s, a cache hit on every request, and the first token usually in under a second. The file was well organized, with step-by-step solutions, a graph, the unit circle, eight worked examples, and a degrees/radians switch.
+
+It also had the kind of mistakes the coding test predicted:
+
+- **The charts vanished on Retina screens.** Each redraw multiplied the canvas height by the pixel density and saved it back, so the height doubled with every click (720, 1440, 2880…) until the canvas went blank. This is the same family of bug that got through in the submarine page.
+- **sin x = −1 gave π/2 instead of 3π/2, and cos x = −1 gave 0 instead of π.** A special case for peak values ignored the sign.
+- **The text was in European Portuguese** ("ficheiro," "grelha"), although the prompt asked for a simulator for Brazilian students.
+
+I checked each version in the browser, sent the problems back to Hermes as a prompt, and it fixed them. It took several rounds. The final version gets all 17 equations in my test set right, in both Chrome and Safari's engine, in light and dark themes. One small keyboard issue remains in Safari: with the cursor placed inside a field, the √ button inserts at the end.
+
+Hermes then made a narrated video of the simulator with another skill, `simulator-video`, in my cloned voice. Two problems came up that had nothing to do with the model:
+
+- **macOS blocked Hermes from reading my voice samples.** They were in `~/Documents`, and the Hermes gateway runs as a background service, which macOS does not allow into that folder. Copying the samples to a folder outside Documents fixed it.
+- **The voice clone misread a word that opened a sentence.** "Clico em resolver" ("I click on solve") came out as "Pico" or "Quico." The fix was to put another word in front: "Agora, eu clico em resolver" ("Now, I click on solve").
+
+The final video is 96 s long, and the speech, the clicks, and the screen stay in sync.
+
+[Here](https://mjrovai.github.io/simuladores-interativos/ia-para-professores/equacoes-trigonometricas.html) is the simulator on my page (also fully uploaded by the new Qwen4). To see the video, click the red button.
+
+![The trigonometric equations simulator made by the Hermes agent with Qwen4](./images/simu-trigo-qwen4.png)
+
+**A coding task, with the DeepSeek Harness.** I asked the harness, now also on Qwen4, for a Roman numeral converter with pytest tests, in a new folder. It took 78 seconds and 12 tool calls, at 154 tok/s, with the first token in 1.2 s and 91% of the prompt from the cache. It created its own virtual environment inside the folder instead of installing anything outside it, and all 4,091 tests passed on the first run. I also tried 16 invalid numerals that were not in its tests, and it rejected every one.
+
+#### Reasoning effort, again
+
+Qwen4 has different reasoning levels from Qwen3.8: **low, high, and xhigh**, plus `none`, which turns thinking off. The agents' menus do not know that. When a request names another level, Splash uses the nearest one:
+
+| The agent sends | Qwen4 uses |
+|---|---|
+| minimal | low |
+| low | low |
+| medium | high |
+| high | high |
+| xhigh | xhigh |
+| max | xhigh |
+| ultra | error: the request is rejected |
+
+Hermes lists all seven levels for every model, so in Hermes, Minimal is the same as Low, Medium is the same as High, and Ultra breaks every request. Its **Thinking** switch is what sends `none`. In the DeepSeek Harness, a model's levels are declared in the profile file, so I listed exactly Qwen4's four: Off, Low, High, and Xhigh.
+
+Is xhigh worth it? I ran the coding test twice at each level:
+
+| Effort | Passed | Time | Tokens generated |
+|---|---:|---:|---:|
+| high | 15/16 | 70 s | 18,328 |
+| xhigh | 13/16 | 99 s | 23,491 |
+
+xhigh used about 28% more tokens and 41% more time and did not solve more tasks. With 16 tasks the difference in score is within noise, but the difference in cost is not. I set **High** as the default in both agents, Off for quick questions, and xhigh only for a specific hard problem. Qwen4 also does not have Qwen3.8's habit of thinking for minutes: the longest reasoning in these tests was about 4,000 tokens, well under the 8,192 cap.
+
+#### What else changed
+
+- **The agent still thought it was the old model.** After the switch, Hermes introduced itself as DeepSeek V4 Flash, the cloud model it had used earlier. Its persistent memory, which goes into every prompt, still said so, and Qwen4 believed what it read there. When you change an agent's model, update its memory too.
+- **The Splash app needs version 1.7.6.** Version 1.7.5 did not know Qwen4's chat template. For a GGUF split into two files, add the first one (`…-00001-of-00002.gguf`).
+- **The app's launch options apply to every model.** Port, served name, and context are not saved per model. Switching between Qwen3.8 and Qwen4 in the app means changing the port and the model name as well, or the agents call the wrong address.
+- **Memory.** About 25 GB in daily use and 27.6 GB at 117K tokens, with macOS reporting memory pressure as "warning" at the peak. That is a little more than Qwen3.8, so the one-model-at-a-time rule from the start of this article still holds.
+
+Qwen4 made the local agent feel like a cloud one: answers in seconds instead of minutes, even deep into a long session. It also makes more small mistakes, so the habit that mattered most was the same as before: test what the agent delivers, in the real browser and on a real screen, before calling it done.
+
 ## Part 8: Case study: the Nautilus attack
 
 To test the whole pipeline on something harder than a single clip, I chose a scene from my Jules Verne project. I have built an [interactive 3D simulator of the Nautilus](https://mjrovai.github.io/Vinte-Mil-Leguas/simulador/?lang=pt), based on the text and the original illustrations. The story:
@@ -605,6 +686,8 @@ The result is better than the keyframe version in continuity, but I am not satis
 - **Downloads of tens of gigabytes stall silently.** Check the files, not the progress bar.
 - **For strict continuity, a 3D guide helps, but every object in the guide is taken literally.**
 - **For a local agent, the prefix cache matters as much as raw speed.** Each step re-sends the whole conversation; without the cache, reading it again would take longer than generating the answer.
+- **A mixture-of-experts model changes what a local agent feels like.** Qwen4-35B-A3B ran the agent loop five times faster than Qwen3.8 27B in the same memory, at the price of more careless mistakes. Check its work.
+- **Match the reasoning effort to the model's real levels.** Agent menus list levels a model may not have. Find out which ones it accepts, and measure before choosing the highest: for Qwen4, xhigh cost more and solved no more.
 
 ## Credits
 
@@ -612,10 +695,12 @@ The result is better than the keyframe version in continuity, but I am not satis
 - **Video models:** [Wan 2.2 TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B) by Alibaba's Wan team (Apache 2.0), and LTX-2.3 and LTX-2.5 by Lightricks (LTX-2 Community License), with the LTX-2.3 Union Control IC-LoRA.
 - **Prompt rewriting:** Qwen3.8 27B and Gemma 4 12B, through llama.cpp.
 - **Agent LLM engine:** [Splash](https://github.com/incoai/splash) by Inco AI (Apache 2.0), with the [DFlash2 draft for Qwen3.8 27B](https://huggingface.co/incoai/Qwen3.8-27B-DFlash2).
+- **Agent LLM, from December 4:** Qwen4-35B-A3B by Alibaba's Qwen team, in [Unsloth's GGUF quantization](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), with RadixArk's [DFlash2 draft](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
 - **Runtimes:** [mlx-video](https://github.com/Blaizzy/mlx-video) by Blaizzy, [ltx-2-mlx](https://github.com/dgrauet/ltx-2-mlx) by dgrauet (MIT), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) by leejet (MIT), and Hugging Face diffusers.
 - **Apps and skill:** the code of Local Image Studio, Local Video Studio, and the local-media-studio skill was generated by Claude (Anthropic's Claude Opus 5 and Claude Opus 5.5, through Claude Code) under my direction.
-- **This article** was drafted by Claude Opus 5.5 under my direction, from our working sessions, and edited by me.
+- **This article** was drafted by Claude Opus 5.5 under my direction, from our working sessions, and edited by me. The same applies to the December 4 update, and to the benchmark scripts behind it.
 - **Submarine landing page:** made by the Hermes agent with Qwen3.8 27B running locally on Splash, from my one-line prompt.
+- **Trigonometric equations simulator and its narrated video:** made by the Hermes agent with Qwen4-35B-A3B running locally on Splash, under my direction.
 - **Nautilus attack, attempt 1:** made by the DeepSeek Harness agent with the local-media-studio skill.
 - **Nautilus simulator:** my own, at [mjrovai.github.io/Vinte-Mil-Leguas](https://mjrovai.github.io/Vinte-Mil-Leguas/simulador/?lang=pt).
 
