@@ -70,11 +70,12 @@ permalink: /
 
 <a id="papers" class="anchor-target"></a>
 
-## Academic Papers
+## Academic Papers and Conference Proceedings
 ### [AFIB_SR_detection_TinyML](/papers/AFIB_SR_detection_TinyML.pdf)
 ### [On Device - Predictive Model](/papers/sensors-22-05174.pdf)
 ### [Classifying mosquito wingbeat sound using TinyML](/papers/TinyML_Research_Symposium_Classifying-mosquito-wingbeat-sound-using-TinyML.pdf)
 ### [Use of Edge Machine Learning for a Non-Invasive Beehive Monitoring System](https://ieeexplore.ieee.org/document/11467907)
+### [TinyML4D: Scaling Embedded Machine LearningEducation in the Developing World](https://ojs.aaai.org/index.php/AAAI-SS/article/view/31265/33425)
 
 ## Articles
 ### [Three Boards, One Question: Where Should a Small Language Model Run? Orange Pi Zero 3W, Raspberry Pi 5, and Arduino UNO Q (2026)](https://mjrovai.com/articles/slm-edge-boards-compared/)
