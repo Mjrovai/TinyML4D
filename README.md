@@ -27,6 +27,14 @@ permalink: /
 ### [TinyML Made Easy: Hands-On with the Nicla Vision](https://mjrovai.github.io/TinyML_Made_Easy_NiclaV_eBook/)
 ### [XIAO: Big Power, Small Board - Mastering Arduino and TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
 
+### Interactive Books
+
+Jules Verne novels to read online, with simulators, maps, experiments, and films. Generated with AI models under the direction of Marcelo Rovai; each site credits the models by name.
+
+### [Twenty Thousand Leagues Under the Sea](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[English]](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[Português]](https://mjrovai.github.io/Vinte-Mil-Leguas/)
+### [From the Earth to the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/)
+### [The Mysterious Island](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[English]](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[Português]](https://mjrovai.github.io/A-Ilha-Misteriosa/)
+
 
 
 <a id="workshops" class="anchor-target"></a>
