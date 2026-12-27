@@ -33,6 +33,7 @@ Jules Verne novels to read online, with simulators, maps, experiments, and films
 
 ### [Twenty Thousand Leagues Under the Sea](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[English]](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[Português]](https://mjrovai.github.io/Vinte-Mil-Leguas/)
 ### [From the Earth to the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/)
+### [Around the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/ao-redor-da-lua/)
 ### [The Mysterious Island](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[English]](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[Português]](https://mjrovai.github.io/A-Ilha-Misteriosa/)
 
 
