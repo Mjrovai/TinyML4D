@@ -31,7 +31,7 @@ permalink: /
 
 Jules Verne novels to read online, with simulators, maps, experiments, and films. Generated with AI models under the direction of Marcelo Rovai; each site credits the models by name.
 
-### [Extraordinary Voyages: all the books on one page, from Jules Verne to Santos-Dumont](https://mjrovai.com/extraordinary-voyages/) [[English]](https://mjrovai.com/extraordinary-voyages/) [[Português]](https://mjrovai.com/viagens-extraordinarias/)
+### [Extraordinary (and interactive) journeys with Prof. Rovai: all the books and films on one page](https://mjrovai.com/extraordinary-voyages/) [[English]](https://mjrovai.com/extraordinary-voyages/) [[Português]](https://mjrovai.com/viagens-extraordinarias/)
 ### [Twenty Thousand Leagues Under the Sea](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[English]](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[Português]](https://mjrovai.github.io/Vinte-Mil-Leguas/)
 ### [From the Earth to the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/)
 ### [Around the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/ao-redor-da-lua/)
