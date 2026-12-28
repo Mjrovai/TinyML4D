@@ -1,0 +1,47 @@
+/* Extraordinary Voyages / Viagens Extraordinárias: the interactive books page. Tokens come from style.css. */
+.voy { padding-top: 46px; }
+.voy h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 5.4vw, 3.7rem); line-height: 1.04; letter-spacing: -.02em; margin: 10px 0 0; }
+.voy h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3.2vw, 2.15rem); line-height: 1.12; letter-spacing: -.015em; margin: 0; }
+.voy p { color: var(--ink-soft); }
+.voy .eyebrow, .voy .eyebrow a { color: var(--slate); }
+.voy-topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: center; }
+.voy-carta { margin-top: 24px; font-size: 1.2rem; line-height: 1.55; max-width: 34em; }
+.voy-carta p { margin: 0 0 .8em; }
+.voy .voy-ass { color: var(--ink); font-weight: 700; font-size: 1.05rem; }
+.voy-joao { margin: 0; }
+.voy-joao img { display: block; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.voy-joao figcaption { margin-top: 12px; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+.voy section { margin-top: 72px; }
+.voy-sub { max-width: 62ch; margin: 10px 0 0; }
+.voy-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px 34px; margin-top: 34px; }
+.vb { display: flex; flex-direction: column; }
+.vb-capa img { display: block; width: 100%; border-radius: 4px; box-shadow: var(--shadow-lg); transition: transform .2s ease; }
+.vb-capa:hover img { transform: translateY(-5px); }
+.voy .vb-ano { margin: 18px 0 2px; font-weight: 700; color: var(--accent-tx); }
+.vb-txt { display: flex; flex-direction: column; flex: 1; }
+.vb h3 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; margin: 0 0 6px; }
+.vb p { margin: 0; line-height: 1.5; }
+.voy .vb-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 12px; }
+.vb-links a { font-weight: 500; padding: 4px 0; }
+.vb-links .vb-ler { font-weight: 700; text-decoration-color: var(--accent); }
+.voy-sd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; padding-top: 64px; border-top: 1px solid var(--line); }
+.voy-foto img { display: block; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.voy .voy-sd .vb-ano { margin-top: 0; }
+.voy-sd blockquote { margin: 18px 0; padding-left: 18px; border-left: 3px solid var(--accent); }
+.voy-sd blockquote p { margin: 0; font-size: 1.12rem; line-height: 1.5; color: var(--ink); }
+.voy-sd blockquote footer { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.voy .voy-nota { font-size: .9rem; color: var(--muted); margin: 6px 0 0; }
+.voy .voy-cred { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: .92rem; color: var(--muted); max-width: 74ch; }
+@media (max-width: 860px) {
+  .voy-topo, .voy-sd { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .voy-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 20px; }
+}
+@media (max-width: 520px) {
+  .voy section { margin-top: 54px; }
+  .voy-grade { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .vb { flex-direction: row; gap: 18px; align-items: flex-start; }
+  .vb-capa { flex: 0 0 34%; }
+  .voy .vb-ano { margin-top: 0; }
+  .voy .vb .vb-links { gap: 6px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .vb-capa img { transition: none; } }

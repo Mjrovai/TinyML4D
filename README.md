@@ -31,12 +31,14 @@ permalink: /
 
 Jules Verne novels to read online, with simulators, maps, experiments, and films. Generated with AI models under the direction of Marcelo Rovai; each site credits the models by name.
 
+### [Extraordinary Voyages: all the books on one page, from Jules Verne to Santos-Dumont](https://mjrovai.com/extraordinary-voyages/) [[English]](https://mjrovai.com/extraordinary-voyages/) [[Português]](https://mjrovai.com/viagens-extraordinarias/)
 ### [Twenty Thousand Leagues Under the Sea](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[English]](https://mjrovai.github.io/Vinte-Mil-Leguas/en/) [[Português]](https://mjrovai.github.io/Vinte-Mil-Leguas/)
 ### [From the Earth to the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/)
 ### [Around the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/ao-redor-da-lua/)
 ### [The Mysterious Island](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[English]](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[Português]](https://mjrovai.github.io/A-Ilha-Misteriosa/)
 ### [Around the World in Eighty Days](https://mjrovai.github.io/Volta-ao-Mundo-em-80-Dias/en/) [[English]](https://mjrovai.github.io/Volta-ao-Mundo-em-80-Dias/en/) [[Português]](https://mjrovai.github.io/Volta-ao-Mundo-em-80-Dias/)
 ### [Journey to the Center of the Earth](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/en/) [[English]](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/en/) [[Português]](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/)
+### [Santos-Dumont In Color](https://mjrovai.github.io/simuladores-interativos/apps/santos-dumont-in-color/)
 
 
 
