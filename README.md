@@ -36,7 +36,7 @@ Jules Verne novels to read online, with simulators, maps, experiments, and films
 ### [Around the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[English]](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) [[Português]](https://mjrovai.github.io/Da-Terra-a-Lua/ao-redor-da-lua/)
 ### [The Mysterious Island](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[English]](https://mjrovai.github.io/A-Ilha-Misteriosa/en/) [[Português]](https://mjrovai.github.io/A-Ilha-Misteriosa/)
 ### [Around the World in Eighty Days](https://mjrovai.github.io/Volta-ao-Mundo-em-80-Dias/en/) [[English]](https://mjrovai.github.io/Volta-ao-Mundo-em-80-Dias/en/) [[Português]](https://mjrovai.github.io/Volta-ao-Mundo-em-80-Dias/)
-### [Journey to the Center of the Earth](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/) [[Português]](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/)
+### [Journey to the Center of the Earth](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/en/) [[English]](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/en/) [[Português]](https://mjrovai.github.io/Viagem-ao-Centro-da-Terra/)
 
 
 
