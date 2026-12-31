@@ -1,0 +1,28 @@
+/* Video Editor Studio: the app page. Tokens come from style.css. */
+.ves { padding-top: 46px; padding-bottom: 40px; }
+.ves h1, .ves h2, .ves h3 { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+.ves h1 { font-size: clamp(2.3rem, 5vw, 3.3rem); line-height: 1.05; letter-spacing: -.02em; margin: 10px 0 0; }
+.ves h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1.14; letter-spacing: -.015em; margin: 0; }
+.ves h3 { font-size: 1.36rem; line-height: 1.2; margin: 0 0 8px; }
+.ves p, .ves li { color: var(--ink-soft); }
+.ves section { margin-top: 72px; }
+.ves-topo { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
+.ves-icone { display: block; width: 84px; height: 84px; margin-bottom: 18px; }
+.ves-lede { font-size: 1.22rem; line-height: 1.5; margin: 18px 0 0; }
+.ves-req { font-size: .95rem; margin: 16px 0 0; }
+.ves .ves-req, .ves figcaption { color: var(--muted); }
+.ves figure { margin: 0; min-width: 0; }
+.ves figure img, .ves video { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.ves figcaption { margin-top: 10px; font-size: .92rem; line-height: 1.45; }
+.ves-uso { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 44px; align-items: center; margin-top: 40px; }
+.ves-uso p { margin: 0; line-height: 1.55; }
+.ves-tab { margin-top: 22px; overflow-x: auto; }
+.ves-tab table { width: 100%; border-collapse: collapse; }
+.ves-tab th, .ves-tab td { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+.ves-tab th { color: var(--ink); }
+.ves ol { padding-left: 1.3em; margin: 18px 0 0; max-width: 66ch; }
+.ves li { margin: 0 0 10px; line-height: 1.55; }
+.ves-aviso { margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; max-width: 74ch; }
+.ves-texto { max-width: 70ch; }
+.ves .ves-cred { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: .92rem; color: var(--muted); max-width: 78ch; }
+@media (max-width: 860px) { .ves-topo, .ves-uso { grid-template-columns: minmax(0, 1fr); gap: 24px; } .ves section { margin-top: 56px; } }
