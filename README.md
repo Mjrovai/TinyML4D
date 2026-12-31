@@ -110,6 +110,14 @@ Twenty interactive labs that run in the browser — no install, no build, no ser
 ### [Jules Verne Bot · RNN × Transformer in the browser](https://mjrovai.github.io/Jules_Verne/)
 ### [All 20 simulators →](https://mjrovai.github.io/simuladores-interativos/)
 
+<a id="app" class="anchor-target"></a>
+
+## Open-Source App
+
+A free Mac app for editing recorded lectures and creating narrated videos, with AI that runs on your own computer. The interface is in Portuguese. Generated with Claude models under the direction of Marcelo Rovai.
+
+### [Video Editor Studio](https://mjrovai.com/video-editor-studio/en/) [[English]](https://mjrovai.com/video-editor-studio/en/) [[Português]](https://mjrovai.com/video-editor-studio/)
+
 <a id="tutorials" class="anchor-target"></a>
 
 ## Tutorials
