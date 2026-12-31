@@ -1,0 +1,328 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:01.130
+Olá!
+
+00:00:01.180 --> 00:00:03.350
+Este é o Video Editor Studio,
+
+00:00:03.400 --> 00:00:07.330
+o meu programa para editar
+aulas e criar vídeos narrados.
+
+00:00:07.490 --> 00:00:10.100
+Este vídeo, aliás, foi montado nele.
+
+00:00:10.820 --> 00:00:13.410
+Ao abrir, escolha por onde começar.
+
+00:00:13.640 --> 00:00:15.990
+Projeto novo, para montar do zero.
+
+00:00:16.200 --> 00:00:19.790
+De um PowerPoint,
+para transformar slides em vídeo.
+
+00:00:19.980 --> 00:00:22.630
+De uma gravação, para limpar uma aula.
+
+00:00:22.890 --> 00:00:26.300
+Trocar a voz, para narrar
+de novo um vídeo pronto.
+
+00:00:26.470 --> 00:00:28.620
+Ou abra um projeto que já existe.
+
+00:00:28.830 --> 00:00:32.040
+Cada projeto fica numa pasta,
+com tudo dentro.
+
+00:00:34.990 --> 00:00:36.500
+Esta é a janela principal.
+
+00:00:36.980 --> 00:00:40.530
+À esquerda ficam as mídias:
+vídeos, imagens e sons.
+
+00:00:40.850 --> 00:00:42.520
+No centro, o vídeo.
+
+00:00:42.740 --> 00:00:46.250
+À direita, os ajustes
+do que estiver selecionado.
+
+00:00:46.430 --> 00:00:50.140
+E embaixo, a linha do tempo,
+com uma trilha para cada coisa:
+
+00:00:50.190 --> 00:00:53.080
+imagem, narração, música e legendas.
+
+00:00:53.270 --> 00:00:56.720
+Para assistir em tela cheia,
+aperte a tecla F.
+
+00:00:57.460 --> 00:01:00.750
+Para montar, arraste
+as mídias para uma trilha.
+
+00:01:00.910 --> 00:01:03.140
+A barra de espaço toca e pausa.
+
+00:01:03.320 --> 00:01:07.390
+Para cortar, leve o cursor até
+o ponto e aperte Comando B.
+
+00:01:07.600 --> 00:01:09.190
+O clipe vira dois.
+
+00:01:09.510 --> 00:01:12.360
+Clique no pedaço
+que sobra e aperte Delete.
+
+00:01:12.860 --> 00:01:16.250
+Depois, arraste o seguinte,
+para fechar o espaço.
+
+00:01:16.450 --> 00:01:20.760
+E com Comando T, a passagem
+vira uma fusão suave. Errou?
+
+00:01:21.140 --> 00:01:22.850
+Comando Z desfaz.
+
+00:01:23.670 --> 00:01:28.640
+Quando você arrasta uma mídia, ela
+fica por cima do que já está na trilha.
+
+00:01:28.810 --> 00:01:34.180
+Para inserir, leve o cursor até o ponto,
+e clique na mídia com o botão direito.
+
+00:01:34.470 --> 00:01:36.360
+Escolha Inserir no cursor.
+
+00:01:36.680 --> 00:01:40.070
+Tudo o que vem depois é
+empurrado, e nada se perde.
+
+00:01:40.830 --> 00:01:45.220
+Quando você clica num clipe,
+a mídia dele se destaca à esquerda.
+
+00:01:45.380 --> 00:01:49.920
+O painel da direita mostra
+o que dá para mudar. A duração.
+
+00:01:50.120 --> 00:01:53.190
+O lugar na tela,
+cheia ou pequena num canto.
+
+00:01:53.350 --> 00:01:55.560
+O movimento, quando é uma foto.
+
+00:01:55.800 --> 00:01:58.070
+E a transição com o clipe anterior.
+
+00:02:01.210 --> 00:02:03.220
+Comece por Limpar gravação.
+
+00:02:03.430 --> 00:02:06.940
+O programa ouve a aula
+inteira e sugere o que cortar:
+
+00:02:06.990 --> 00:02:10.920
+trechos pessoais, avisos,
+problemas técnicos e pausas.
+
+00:02:11.150 --> 00:02:13.680
+À direita, está tudo o que foi dito.
+
+00:02:13.770 --> 00:02:15.520
+Nada é cortado sozinho.
+
+00:02:16.340 --> 00:02:19.570
+Para cada sugestão,
+escolha Cortar ou Manter.
+
+00:02:19.810 --> 00:02:21.000
+Olhe com calma.
+
+00:02:21.190 --> 00:02:25.020
+Aqui, o aviso sugerido levaria
+junto um pedaço da aula.
+
+00:02:25.230 --> 00:02:26.800
+Então, eu mantenho.
+
+00:02:27.540 --> 00:02:31.430
+E escolho, no próprio texto,
+só a frase que quero tirar.
+
+00:02:31.660 --> 00:02:34.170
+Com a tecla Delete, ela fica riscada.
+
+00:02:34.360 --> 00:02:36.690
+No fim, clique em Aplicar cortes.
+
+00:02:36.860 --> 00:02:40.830
+A gravação original não muda,
+e qualquer trecho pode voltar.
+
+00:02:41.680 --> 00:02:43.850
+Agora, Abertura e fechamento.
+
+00:02:43.980 --> 00:02:46.110
+Escolha o PowerPoint da aula.
+
+00:02:46.300 --> 00:02:49.750
+O primeiro slide abre o vídeo,
+e o último fecha.
+
+00:02:49.930 --> 00:02:55.100
+A duração, a passagem e o movimento já
+vêm do jeito que uso nas minhas aulas.
+
+00:02:55.940 --> 00:02:59.090
+Para as legendas,
+abra Gerar legendas da fala.
+
+00:02:59.290 --> 00:03:04.440
+Como a aula já foi ouvida na limpeza,
+basta um clique, e elas saem na hora.
+
+00:03:05.230 --> 00:03:09.160
+Logo depois, o programa
+procura nomes escritos errado.
+
+00:03:09.390 --> 00:03:12.960
+Veja: o nome do kit virou
+o de uma marca de celular.
+
+00:03:13.240 --> 00:03:18.150
+Confira a lista, toque o trecho se
+tiver dúvida, e clique em Corrigir.
+
+00:03:18.810 --> 00:03:22.800
+Com o português certo,
+traduza para o inglês e o espanhol.
+
+00:03:22.990 --> 00:03:25.760
+Quem traduz é um modelo no próprio Mac.
+
+00:03:25.950 --> 00:03:29.060
+Por isso, deixe o Splash
+ou o Ollama aberto.
+
+00:03:29.700 --> 00:03:34.690
+Depois, revise lado a lado: o português
+à esquerda, a tradução à direita.
+
+00:03:34.890 --> 00:03:38.220
+Para ver aquele ponto no vídeo,
+clique no tempo.
+
+00:03:41.230 --> 00:03:44.020
+O outro caminho começa num PowerPoint.
+
+00:03:44.400 --> 00:03:48.830
+Cada slide vira uma imagem,
+e as notas viram o texto da narração.
+
+00:03:49.110 --> 00:03:51.960
+No Roteiro, leia e corrija os textos.
+
+00:03:52.080 --> 00:03:53.370
+Slide sem nota?
+
+00:03:53.790 --> 00:03:57.680
+A inteligência artificial
+escreve um primeiro rascunho.
+
+00:03:57.810 --> 00:03:59.900
+Cada cena pode ter a sua voz.
+
+00:04:00.140 --> 00:04:03.550
+Quando estiver bom,
+gere o áudio e as legendas.
+
+00:04:04.300 --> 00:04:06.410
+Se quiser, clique em Animar.
+
+00:04:06.550 --> 00:04:10.240
+As partes do slide aparecem
+quando a fala chega nelas.
+
+00:04:10.420 --> 00:04:11.970
+Entrou na hora errada?
+
+00:04:12.370 --> 00:04:15.500
+Escolha a parte, e depois a palavra certa.
+
+00:04:16.320 --> 00:04:18.130
+E se o vídeo já tem uma fala?
+
+00:04:18.520 --> 00:04:20.090
+Use Trocar a voz.
+
+00:04:20.330 --> 00:04:24.240
+O programa ouve e escreve o texto,
+dividido em trechos.
+
+00:04:24.500 --> 00:04:30.230
+Escolha a voz nova, clique em Escrever
+a fala, mude o que quiser e gere o áudio.
+
+00:04:30.910 --> 00:04:35.120
+Para ter a sua própria voz,
+abra o menu Ajuda e escolha Vozes.
+
+00:04:35.380 --> 00:04:38.890
+Leia o texto da tela,
+num lugar quieto, e guarde.
+
+00:04:39.040 --> 00:04:41.290
+Só use a voz de quem autorizou.
+
+00:04:44.240 --> 00:04:48.410
+Para terminar, abra o menu
+Arquivo e escolha como exportar.
+
+00:04:48.530 --> 00:04:51.660
+Original, para filmes,
+com a melhor qualidade.
+
+00:04:52.080 --> 00:04:55.650
+Aula, para gravações longas,
+com um arquivo menor.
+
+00:04:55.930 --> 00:04:58.620
+Ou Celular, para mandar por mensagem.
+
+00:04:58.870 --> 00:05:02.200
+Junto com o vídeo saem as legendas,
+uma para cada língua,
+
+00:05:02.250 --> 00:05:05.460
+e a miniatura, que é a imagem de capa.
+
+00:05:06.160 --> 00:05:07.350
+Três dicas.
+
+00:05:07.630 --> 00:05:09.480
+Salve com Comando S.
+
+00:05:09.730 --> 00:05:13.980
+Se o programa fechar de repente,
+ele oferece recuperar o trabalho.
+
+00:05:14.290 --> 00:05:18.840
+E, na dúvida, pare o mouse em cima
+de um botão: aparece uma explicação.
+
+00:05:19.790 --> 00:05:23.480
+O manual completo está
+no menu Ajuda, também em PDF.
+
+00:05:24.030 --> 00:05:25.130
+Bom trabalho!

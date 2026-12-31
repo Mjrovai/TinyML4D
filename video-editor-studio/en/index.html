@@ -1,0 +1,66 @@
+---
+layout: base
+lang: en
+title: "Video Editor Studio"
+description: "A free, open-source Mac app for editing recorded lectures and creating narrated videos, with AI that runs on your own computer. By Marcelo Rovai."
+image: /video-editor-studio/img/social.jpg
+permalink: /video-editor-studio/en/
+---
+<link rel="stylesheet" href="{{ '/assets/css/ves.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="wrap ves">
+  <header class="ves-topo">
+    <div>
+      <img class="ves-icone" src="/video-editor-studio/img/icone.png" alt="" width="84" height="84">
+      <p class="eyebrow">Free, open-source Mac app · <a href="/video-editor-studio/" hreflang="pt-BR">Português</a></p>
+      <h1>Video Editor Studio</h1>
+      <p class="ves-lede">Edit recorded lectures and create narrated videos. The AI that transcribes, narrates, and translates runs on your own Mac: no subscription, no API keys, and no uploading your videos.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="https://github.com/Mjrovai/estudio-video/releases/latest/download/Video-Editor-Studio.zip">Download for Mac (32 MB)</a><a class="btn btn-ghost" href="https://github.com/Mjrovai/estudio-video" target="_blank" rel="noopener">View the code ↗</a></div>
+      <p class="ves-req">Requires a Mac with Apple silicon (M1 or later) and macOS 15 or later. The interface and the manual are in Portuguese.</p>
+    </div>
+    <figure><img src="/video-editor-studio/img/geral.jpg" alt="The Video Editor Studio window: media on the left, video in the center, settings on the right, and the timeline below" width="1600" height="900"></figure>
+  </header>
+
+  <section aria-labelledby="usos">
+    <h2 id="usos">Three ways to start</h2>
+    <div class="ves-uso">
+      <div><h3>From a recorded lecture</h3><p>The app writes down everything that was said and suggests what to cut: pauses, announcements, audio problems, and personal remarks. You decide on each cut by clicking the text. It then creates the subtitles and translates them into English and Spanish.</p></div>
+      <figure><img src="/video-editor-studio/img/limpar-decididos.jpg" alt="Transcript of a sample lecture, with sentences crossed out in red and buttons to cut or keep each one" width="1600" height="900" loading="lazy"></figure>
+    </div>
+    <div class="ves-uso">
+      <div><h3>From a PowerPoint file</h3><p>Each slide becomes an image, and the notes become the narration. The voice can be a clone of your own, made from a recording of a few seconds. The parts of a slide appear as the narration reaches them.</p></div>
+      <figure><img src="/video-editor-studio/img/roteiro.jpg" alt="The script window, with four slides and the narration text for each one" width="1600" height="900" loading="lazy"></figure>
+    </div>
+    <div class="ves-uso">
+      <div><h3>From photos, videos, and sounds</h3><p>A timeline with cuts, dissolves, titles, motion on photos, and picture-in-picture. Export presets cover YouTube, long lectures, and small files for phones.</p></div>
+      <figure><img src="/video-editor-studio/img/inicio.jpg" alt="The start screen, with the project options" width="1600" height="638" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="video">
+    <h2 id="video">See how it works</h2>
+    <p class="ves-texto">A video of five and a half minutes, in Portuguese, made with the app itself and narrated with Prof. Rovai’s cloned voice.</p>
+    <figure><video controls preload="none" poster="/video-editor-studio/img/apresentacao.jpg" width="1280" height="720"><source src="/video-editor-studio/apresentacao.mp4" type="video/mp4"><track kind="captions" src="/video-editor-studio/apresentacao.vtt" srclang="pt-BR" label="Português"></video></figure>
+  </section>
+
+  <section aria-labelledby="local">
+    <h2 id="local">What runs on your Mac</h2>
+    <p class="ves-texto">The app installs these programs for you, under <strong>Preparar este Mac…</strong> (Prepare this Mac). It needs the internet only to download them. Cutting, titles, and exporting work without any of them.</p>
+    <div class="ves-tab"><table><thead><tr><th>To</th><th>Program</th></tr></thead><tbody><tr><td>Transcribe speech</td><td>Whisper</td></tr><tr><td>Narrate with a cloned voice</td><td>OmniVoice</td></tr><tr><td>Read PowerPoint files</td><td>LibreOffice</td></tr><tr><td>Translate, suggest cuts, and write text</td><td>Ollama, with a Qwen model</td></tr></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="instalar">
+    <h2 id="instalar">How to install</h2>
+    <ol><li>Download the file and double-click it. You get a folder with the app and the manual as a PDF.</li><li>Drag the app to <strong>Applications</strong> and try to open it. macOS blocks it because the app does not have Apple’s paid signature.</li><li>In <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong>.</li><li>On the start screen, click <strong>Preparar este Mac…</strong> and then <strong>Instalar o que falta</strong> (Install what is missing). Voice and subtitles need about 14 GB of free space.</li></ol>
+    <p class="ves-texto">Want to check it first? The <a href="https://github.com/Mjrovai/estudio-video" target="_blank" rel="noopener">code is on GitHub</a>, with build instructions. So is the <a href="https://github.com/Mjrovai/estudio-video/blob/main/manual/MANUAL.md" target="_blank" rel="noopener">full manual</a>, in Portuguese.</p>
+  </section>
+
+  <section aria-labelledby="livre">
+    <h2 id="livre">Free and open</h2>
+    <p class="ves-texto">The app’s code is under the MIT license: you can use, study, change, and share it. The programs it installs have their own licenses, <a href="https://github.com/Mjrovai/estudio-video/blob/main/TERCEIROS.md" target="_blank" rel="noopener">listed here</a>.</p>
+    <p class="ves-aviso"><strong>Two rules for the voice.</strong> The OmniVoice model allows non-commercial use only. And clone a voice only with that person’s permission.</p>
+  </section>
+
+  <p class="ves-cred">App code generated by Claude Opus 5.5 and Claude Opus 5.6, from Anthropic, under Marcelo Rovai’s direction. This page was generated by Claude Opus 5.6, also under his direction. The app is provided as is, without warranty.</p>
+  <p class="ves-cred" style="margin-top:0;border:0;padding-top:0" lang="en">Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved.</p>
+  <p><a class="btn btn-ghost" href="/">← Home page</a></p>
+</div>

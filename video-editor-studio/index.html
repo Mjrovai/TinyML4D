@@ -1,0 +1,66 @@
+---
+layout: base
+lang: pt-BR
+title: "Video Editor Studio"
+description: "App livre e aberto para Mac que edita aulas gravadas e cria vídeos narrados, com IA que roda no próprio computador. Por Marcelo Rovai."
+image: /video-editor-studio/img/social.jpg
+permalink: /video-editor-studio/
+---
+<link rel="stylesheet" href="{{ '/assets/css/ves.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="wrap ves">
+  <header class="ves-topo">
+    <div>
+      <img class="ves-icone" src="/video-editor-studio/img/icone.png" alt="" width="84" height="84">
+      <p class="eyebrow">App livre e aberto para Mac · <a href="/video-editor-studio/en/" hreflang="en">English</a></p>
+      <h1>Video Editor Studio</h1>
+      <p class="ves-lede">Edita aulas gravadas e cria vídeos narrados. A IA que transcreve, narra e traduz roda no seu próprio Mac: sem assinatura, sem chaves e sem enviar seus vídeos para a internet.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="https://github.com/Mjrovai/estudio-video/releases/latest/download/Video-Editor-Studio.zip">Baixar para Mac (32 MB)</a><a class="btn btn-ghost" href="https://github.com/Mjrovai/estudio-video" target="_blank" rel="noopener">Ver o código ↗</a></div>
+      <p class="ves-req">Mac com chip Apple (M1 ou mais novo) e macOS 15 ou mais novo. A interface é em português.</p>
+    </div>
+    <figure><img src="/video-editor-studio/img/geral.jpg" alt="Janela do Video Editor Studio: mídias à esquerda, vídeo no centro, ajustes à direita e linha do tempo embaixo" width="1600" height="900"></figure>
+  </header>
+
+  <section aria-labelledby="usos">
+    <h2 id="usos">Três jeitos de começar</h2>
+    <div class="ves-uso">
+      <div><h3>De uma aula gravada</h3><p>O app escreve tudo o que foi dito e sugere o que cortar: pausas, avisos, problemas de som e trechos pessoais. Você decide cada corte, clicando no texto. Depois ele faz as legendas e as traduz para inglês e espanhol.</p></div>
+      <figure><img src="/video-editor-studio/img/limpar-decididos.jpg" alt="Transcrição de uma aula de exemplo, com frases riscadas em vermelho e botões Cortar e Manter" width="1600" height="900" loading="lazy"></figure>
+    </div>
+    <div class="ves-uso">
+      <div><h3>De um PowerPoint</h3><p>Cada slide vira uma imagem, e as notas viram a narração. A voz pode ser um clone da sua, feito com uma gravação de poucos segundos. As partes do slide aparecem quando a fala chega nelas.</p></div>
+      <figure><img src="/video-editor-studio/img/roteiro.jpg" alt="Janela Roteiro, com quatro slides e o texto da narração de cada um" width="1600" height="900" loading="lazy"></figure>
+    </div>
+    <div class="ves-uso">
+      <div><h3>De fotos, vídeos e sons</h3><p>Uma linha do tempo com cortes, fusões, títulos, movimento em fotos e imagem sobre imagem. A exportação já vem pronta para o YouTube, para aulas longas ou para mandar pelo celular.</p></div>
+      <figure><img src="/video-editor-studio/img/inicio.jpg" alt="Tela de início do app, com as opções de projeto" width="1600" height="638" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="video">
+    <h2 id="video">Veja como funciona</h2>
+    <p class="ves-texto">Um vídeo de cinco minutos e meio, feito no próprio app e narrado com a voz clonada do Prof. Rovai.</p>
+    <figure><video controls preload="none" poster="/video-editor-studio/img/apresentacao.jpg" width="1280" height="720"><source src="/video-editor-studio/apresentacao.mp4" type="video/mp4"><track kind="captions" src="/video-editor-studio/apresentacao.vtt" srclang="pt-BR" label="Português"></video></figure>
+  </section>
+
+  <section aria-labelledby="local">
+    <h2 id="local">O que roda no seu Mac</h2>
+    <p class="ves-texto">O app instala estes programas para você, em <strong>Preparar este Mac…</strong> A internet só é usada para baixá-los. Cortar, pôr títulos e exportar funciona sem nenhum deles.</p>
+    <div class="ves-tab"><table><thead><tr><th>Para</th><th>Programa</th></tr></thead><tbody><tr><td>Transcrever a fala</td><td>Whisper</td></tr><tr><td>Narrar com uma voz clonada</td><td>OmniVoice</td></tr><tr><td>Ler o PowerPoint</td><td>LibreOffice</td></tr><tr><td>Traduzir, sugerir cortes e escrever textos</td><td>Ollama, com um modelo Qwen</td></tr></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="instalar">
+    <h2 id="instalar">Como instalar</h2>
+    <ol><li>Baixe o arquivo e abra-o com dois cliques. Aparece uma pasta com o app e o manual em PDF.</li><li>Arraste o app para <strong>Aplicativos</strong> e tente abrir. O macOS bloqueia, porque o app não tem a assinatura paga da Apple.</li><li>Em <strong>Ajustes do Sistema → Privacidade e Segurança</strong>, clique em <strong>Abrir Mesmo Assim</strong>.</li><li>Na tela de início, clique em <strong>Preparar este Mac…</strong> e em <strong>Instalar o que falta</strong>. São cerca de 14 GB livres para a voz e as legendas.</li></ol>
+    <p class="ves-texto">Prefere conferir antes? O <a href="https://github.com/Mjrovai/estudio-video" target="_blank" rel="noopener">código está no GitHub</a>, com as instruções para compilar. O <a href="https://github.com/Mjrovai/estudio-video/blob/main/manual/MANUAL.md" target="_blank" rel="noopener">manual completo</a> também está lá.</p>
+  </section>
+
+  <section aria-labelledby="livre">
+    <h2 id="livre">Livre e aberto</h2>
+    <p class="ves-texto">O código do app tem licença MIT: você pode usar, estudar, mudar e distribuir. Os programas que ele instala têm as suas próprias licenças, <a href="https://github.com/Mjrovai/estudio-video/blob/main/TERCEIROS.md" target="_blank" rel="noopener">listadas aqui</a>.</p>
+    <p class="ves-aviso"><strong>Duas regras para a voz.</strong> O modelo do OmniVoice só permite uso não comercial. E só clone a voz de quem autorizou.</p>
+  </section>
+
+  <p class="ves-cred">Código do app gerado por Claude Opus 5.5 e Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai. Esta página foi gerada pelo Claude Opus 5.6, também sob a direção dele. O app é oferecido como está, sem garantia.</p>
+  <p class="ves-cred" style="margin-top:0;border:0;padding-top:0" lang="en">Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved.</p>
+  <p><a class="btn btn-ghost" href="/">← Página inicial (em inglês)</a></p>
+</div>
